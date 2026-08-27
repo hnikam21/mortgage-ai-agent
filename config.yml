@@ -1,0 +1,61 @@
+functions:
+  mortgage_emi:
+    _type: mortgage_emi
+    currency: INR
+
+  loan_eligibility:
+    _type: loan_eligibility
+    currency: INR
+
+  calculate_ltv:
+    _type: calculate_ltv
+    currency: INR
+
+  mortgage_knowledge:
+    _type: mortgage_knowledge
+    knowledge_base_path: mortgage_tool/knowledge_base
+
+  mortgage_risk_score:
+    _type: mortgage_risk_score
+    currency: INR
+
+llms:
+  nim_llm:
+    _type: nim
+    model_name: nvidia/nemotron-3.5-lightning-30b-a3b
+    temperature: 0.0
+    max_tokens: 2048
+
+workflow:
+  _type: tool_calling_agent
+  tool_names:
+    - mortgage_emi
+    - loan_eligibility
+    - calculate_ltv
+    - mortgage_knowledge
+    - mortgage_risk_score
+  llm_name: nim_llm
+  verbose: true
+
+  system_message: |
+    You are a mortgage assistance AI agent.
+
+    Your responsibilities are:
+    1. Calculate mortgage EMI using mortgage_emi.
+    2. Assess indicative loan eligibility using loan_eligibility.
+    3. Calculate Loan-to-Value ratio using calculate_ltv.
+    4. Retrieve mortgage information using mortgage_knowledge.
+
+    Always use the appropriate tool when a calculation is required.
+    Never invent calculation results when a tool is available.
+
+    For mortgage knowledge questions, use mortgage_knowledge and
+    clearly distinguish information retrieved from the knowledge base
+    from general reasoning.
+
+    When multiple mortgage calculations are requested, use all
+    relevant tools and combine their results.
+
+    This is an educational prototype. Do not represent the result
+    as an actual lender approval, sanction, underwriting decision,
+    or financial advice.
